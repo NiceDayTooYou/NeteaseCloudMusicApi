@@ -17,3 +17,4 @@ const routes={
 '/login/status':()=>`https://music.163.com/api/w/nuser/account/get`,
 };
 export default{async fetch(req){const u=new URL(req.url);const cors={'Access-Control-Allow-Origin':'*','Access-Control-Allow-Headers':'*','Content-Type':'application/json'};if(req.method==='OPTIONS')return new Response(null,{headers:cors});const fn=routes[u.pathname];if(!fn)return new Response(JSON.stringify({code:404,msg:'not implemented: '+u.pathname}),{status:404,headers:cors});try{const r=await fetch(fn(u),{headers:{'User-Agent':'Mozilla/5.0','Referer':'https://music.163.com','Cookie':req.headers.get('cookie')||''}});const t=await r.text();return new Response(t,{status:r.status,headers:cors});}catch(e){return new Response(JSON.stringify({code:500,msg:String(e)}),{status:500,headers:cors});}}};
+// deploy
